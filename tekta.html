@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты ГК "Текта" - Официальная информация</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50px) translateY(-50px) rotate(0deg); }
+            50% { transform: translateX(-60px) translateY(-60px) rotate(180deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 60px 40px;
+        }
+
+        .company-info {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid #3498db;
+        }
+
+        .company-info h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .company-info h2 i {
+            color: #3498db;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #3498db;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-card h3 i {
+            color: #3498db;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #e3f2fd;
+        }
+
+        .contact-item i {
+            color: #3498db;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-item strong {
+            color: #2c3e50;
+            min-width: 80px;
+        }
+
+        .contact-item span {
+            color: #555;
+        }
+
+        .phone-number {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #27ae60;
+        }
+
+        .email {
+            color: #e74c3c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .email:hover {
+            color: #c0392b;
+            text-decoration: underline;
+        }
+
+        .website {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .website:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        .address {
+            color: #7f8c8d;
+            font-style: normal;
+        }
+
+        .projects-section {
+            margin-top: 50px;
+        }
+
+        .projects-section h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+        }
+
+        .project-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .footer .update-time {
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 40px 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-building"></i> ГК "Текта"</h1>
+                <p>Официальная контактная информация одного из крупнейших застройщиков Москвы и Московской области</p>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="company-info">
+                <h2><i class="fas fa-info-circle"></i> О компании</h2>
+                <p><strong>ГК "Текта"</strong> - один из ведущих застройщиков Москвы и Московской области, основанный в 1999 году. Компания специализируется на строительстве жилой и коммерческой недвижимости бизнес-класса.</p>
+                
+                <div class="key-facts">
+                    <p><strong>Ключевые факты:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Портфель проектов: более 2 млн м²</li>
+                        <li>Реализовано квартир: 9000+</li>
+                        <li>Новосёлы: 10 000+ семей</li>
+                        <li>Построено 9 крупных жилых комплексов</li>
+                        <li>Почетный партнёр Сбербанка и Газпромбанка</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="info-grid">
+                <div class="contact-card">
+                    <h3><i class="fas fa-headquarters"></i> Центральный офис</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <strong>Телефон:</strong>
+                        <span class="phone-number">+7 (495) 104-96-03</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <strong>Email:</strong>
+                        <a href="mailto:info@tekta.com" class="email">info@tekta.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>Адрес:</strong>
+                        <address class="address">г. Москва, Одесская ул., д. 2, к. В, БЦ "Лотос"</address>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <strong>Режим работы:</strong>
+                        <span>Пн-Пт: 9:00–18:00</span>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3><i class="fas fa-globe"></i> Онлайн-ресурсы</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <strong>Официальный сайт:</strong>
+                        <a href="https://tekta.ru" target="_blank" class="website">tekta.ru</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-vk"></i>
+                        <strong>ВКонтакте:</strong>
+                        <a href="https://vk.com/tektagroup" target="_blank" class="website">vk.com/tektagroup</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <strong>LinkedIn:</strong>
+                        <a href="https://linkedin.com/company/tekta-group" target="_blank" class="website">TEKTA GROUP</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3><i class="fas fa-building"></i> Офисы продаж</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <strong>Единый номер:</strong>
+                        <span class="phone-number">+7 (495) 797-49-49</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>ЖК Ever:</strong>
+                        <address class="address">ул. Обручева, д. 23, к. 3, 13 этаж</address>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>ЖК Twelve:</strong>
+                        <address class="address">Электролитный проезд, вл. 12Б</address>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <strong>Режим работы:</strong>
+                        <span>Пн-Вс: 9:00–21:00</span>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3><i class="fas fa-info"></i> Дополнительная информация</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-calendar"></i>
+                        <strong>Год основания:</strong>
+                        <span>1999</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-users"></i>
+                        <strong>Сотрудников:</strong>
+                        <span>501-1000 человек</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>Регион работы:</strong>
+                        <span>Москва и Московская область</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-certificate"></i>
+                        <strong>Статус:</strong>
+                        <span>Официальный застройщик</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="projects-section">
+                <h2>Ключевые проекты</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h4>ЖК Ever</h4>
+                        <p>Бизнес-класс в Обручевском районе</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>ЖК Twelve</h4>
+                        <p>Апартаменты бизнес-класса</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>ЖК Spires</h4>
+                        <p>Городские резиденции</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>ЖК Eniteo</h4>
+                        <p>Бизнес-класс на Севастопольском проспекте</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Информация собрана из официальных источников и актуальна на момент публикации</p>
+            <p class="update-time">Обновлено: 25 января 2025 года</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                <i class="fas fa-shield-alt"></i> 
+                Данные предоставлены для справочных целей. Для уточнения информации рекомендуется обращаться напрямую в компанию.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Добавляем плавную прокрутку и анимации
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация появления карточек
+            const cards = document.querySelectorAll('.contact-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+
+            // Добавляем интерактивность телефонным номерам
+            const phoneNumbers = document.querySelectorAll('.phone-number');
+            phoneNumbers.forEach(phone => {
+                phone.addEventListener('click', function() {
+                    const number = this.textContent.replace(/\D/g, '');
+                    window.location.href = `tel:${number}`;
+                });
+                phone.style.cursor = 'pointer';
+                phone.title = 'Нажмите для звонка';
+            });
+
+            // Добавляем интерактивность email адресам
+            const emails = document.querySelectorAll('.email');
+            emails.forEach(email => {
+                email.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const emailAddress = this.textContent;
+                    window.location.href = `mailto:${emailAddress}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
